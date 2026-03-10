@@ -8,22 +8,25 @@ public class Pessoa {
 	private String nome;
 	private String telefone;
 	private String email;
+	Endereco endereco;
 	
 	public Pessoa() {
-		this.codigo = 0;
-		this.cpf = 0;
-		this.nome = "";
-		this.telefone = "";
-		this.email = "";
+		this.setCodigo  	(0);
+		this.setCPF  		(0);
+		this.setNome  		("");
+		this.setTelefone	("");
+		this.setEmail  		("");
+		this.setEndereco  	(new Endereco());
 	}// fim do construtor 
 
 	//2 maxima da O.O. = Sobrecarga
-	public Pessoa(int codigo, long cpf, String nome, String telefone, String email) {
-		this.codigo = codigo;
-		this.cpf = cpf;
-		this.nome = nome;
-		this.telefone = telefone;
-		this.email = email;
+	public Pessoa(int codigo, long cpf, String nome, String telefone, String email, Endereco endereco) {
+		this.setCodigo  	(codigo);
+		this.setCPF 		(cpf);
+		this.setNome  		(nome);
+		this.setTelefone	(telefone);
+		this.setEmail  		(email);
+		this.setEndereco    (endereco);
 	}// fim do construtor pessoa
 	
 	//metodos modificadores - gets -sets
@@ -67,12 +70,21 @@ public class Pessoa {
 		this.email = email;
 	}// fim do set email
 	
+	public Endereco getEndereco() {
+		return this.endereco;
+	}
+	
+	public void setEndereco(Endereco endereco) {
+		this.endereco = endereco;
+	}
+	
 	public String imprimir() {
 		return "Codigo: "               + getCodigo() +
 				"\nCPF: "               + getCPF()    +
 				"\nNome:"               + getNome()   +
 				"\nTelefone:"           + getTelefone() +
-				"\nEmail:"              + getEmail();
+				"\nEmail:"              + getEmail()   +
+				this.endereco.imprimir(); 
 	}//fim do imprimir
 	
 }// fim da classe
