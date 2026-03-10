@@ -84,7 +84,7 @@ public class Pessoa {
 				"\nNome:"               + getNome()   +
 				"\nTelefone:"           + getTelefone() +
 				"\nEmail:"              + getEmail()   +
-				this.endereco.imprimir(); 
+				"\nDados Endereço; "                  + this.endereco.imprimir(); 
 	}//fim do imprimir
 	
 }// fim da classe
